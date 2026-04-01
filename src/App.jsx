@@ -12,6 +12,7 @@ import Appointments from './pages/admin/Appointments';
 import Patients from './pages/admin/Patients';
 import Analytics from './pages/admin/Analytics';
 import Prescriptions from './pages/admin/Prescriptions';
+import ScrollToHash from './components/public/ScrollToHash';
 
 // Mock Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -30,6 +31,7 @@ function App() {
 
   return (
     <Router>
+      <ScrollToHash />
       <div className="app-container">
         <Routes>
           {/* Public Routes */}

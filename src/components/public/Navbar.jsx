@@ -7,11 +7,18 @@ const Navbar = () => {
   const location = useLocation();
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/#about' },
-    { name: 'Services', path: '/#services' },
-    { name: 'My Records', path: '/records' },
+    { name: 'Home', path: '/', isHash: false },
+    { name: 'About', path: '/#about', isHash: true },
+    { name: 'Services', path: '/#services', isHash: true },
+    { name: 'My Records', path: '/records', isHash: false },
   ];
+
+  const isActive = (link) => {
+    if (link.isHash) {
+      return location.pathname === '/' && location.hash === link.path.split('#')[1] ? '#' + link.path.split('#')[1] : null;
+    }
+    return location.pathname === link.path;
+  };
 
   return (
     <nav className="navbar" style={{ position: 'sticky', top: 0, zIndex: 1000, backgroundColor: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(10px)', borderBottom: '1px solid var(--border)' }}>
@@ -23,22 +30,28 @@ const Navbar = () => {
 
         {/* Desktop Links */}
         <div className="desktop-links" style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              to={link.path} 
-              style={{ 
-                fontFamily: 'var(--font-body)', 
-                fontWeight: 500, 
-                color: location.pathname === link.path ? 'var(--primary)' : 'var(--on-surface-variant)',
-                transition: 'var(--transition)'
-              }}
-              onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
-              onMouseOut={(e) => e.target.style.color = location.pathname === link.path ? 'var(--primary)' : 'var(--on-surface-variant)'}
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const active = link.isHash 
+              ? (location.pathname === '/' && location.hash === '#' + link.path.split('#')[1])
+              : (location.pathname === link.path);
+
+            return (
+              <Link 
+                key={link.name} 
+                to={link.path} 
+                style={{ 
+                  fontFamily: 'var(--font-body)', 
+                  fontWeight: 500, 
+                  color: active ? 'var(--primary)' : 'var(--on-surface-variant)',
+                  transition: 'var(--transition)'
+                }}
+                onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
+                onMouseOut={(e) => e.target.style.color = active ? 'var(--primary)' : 'var(--on-surface-variant)'}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
           <Link to="/book" className="cta-btn" style={{ 
             backgroundColor: 'var(--primary)', 
             color: 'white', 
